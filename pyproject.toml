@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tracerag"
+version = "0.1.0"
+description = "Fine-grained failure attribution and trace evaluation for Retrieval-Augmented Generation."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "rapidfuzz",
+    "pymupdf",
+    "datasets",
+    "tiktoken",
+    "numpy",
+    "scipy",
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
