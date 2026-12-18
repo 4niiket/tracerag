@@ -43,6 +43,8 @@ class TraceRecord(BaseModel):
     oracle_correct: bool
     rag_correct: bool
     rag_abstained: bool = False
+    model_answer: str = ""
+    judge_method: str = ""
     t_embed_ms: float = Field(default=0.0, ge=0.0)
     t_search_ms: float = Field(default=0.0, ge=0.0)
     t_rerank_ms: float = Field(default=0.0, ge=0.0)

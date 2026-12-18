@@ -1,0 +1,17 @@
+services:
+  test:
+    build: .
+    command: sh -c "ruff check src tests && pytest -q"
+    volumes:
+      - ./src:/app/src:ro
+      - ./tests:/app/tests:ro
+
+  report:
+    build: .
+    command: >
+      sh -c "python -m src.evaluation.bootstrap
+      && python -m src.evaluation.plots
+      && python -m src.evaluation.sensitivity"
+    volumes:
+      - ./data:/app/data:ro
+      - ./artifacts:/app/artifacts
